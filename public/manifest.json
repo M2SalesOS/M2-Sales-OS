@@ -1,0 +1,12 @@
+{
+  "name": "M² Sales OS",
+  "short_name": "M² Sales OS",
+  "description": "Business Command Center — M² Sales Consulting GmbH",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0d10",
+  "theme_color": "#0c0d10",
+  "icons": []
+}

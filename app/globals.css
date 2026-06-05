@@ -1,26 +1,137 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --radius: 0.75rem;
+
+  /* Light Mode */
+  --background: oklch(0.99 0.002 256);
+  --foreground: oklch(0.2 0.012 256);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.012 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.012 256);
+  --primary: oklch(0.55 0.16 258);
+  --primary-foreground: oklch(0.99 0.002 256);
+  --secondary: oklch(0.96 0.004 256);
+  --secondary-foreground: oklch(0.25 0.012 256);
+  --muted: oklch(0.96 0.004 256);
+  --muted-foreground: oklch(0.52 0.012 256);
+  --accent: oklch(0.95 0.006 256);
+  --accent-foreground: oklch(0.25 0.012 256);
+  --destructive: oklch(0.58 0.2 25);
+  --destructive-foreground: oklch(0.99 0.002 256);
+  --success: oklch(0.6 0.13 155);
+  --warning: oklch(0.7 0.13 80);
+  --border: oklch(0.91 0.004 256);
+  --input: oklch(0.91 0.004 256);
+  --ring: oklch(0.55 0.16 258);
+}
+
+.dark {
+  /* Dark Mode (Standard) — ruhig, tief, premium */
+  --background: oklch(0.155 0.006 256);
+  --foreground: oklch(0.96 0.004 256);
+  --card: oklch(0.185 0.007 256);
+  --card-foreground: oklch(0.96 0.004 256);
+  --popover: oklch(0.19 0.007 256);
+  --popover-foreground: oklch(0.96 0.004 256);
+  --primary: oklch(0.72 0.13 255);
+  --primary-foreground: oklch(0.16 0.01 256);
+  --secondary: oklch(0.25 0.008 256);
+  --secondary-foreground: oklch(0.96 0.004 256);
+  --muted: oklch(0.24 0.008 256);
+  --muted-foreground: oklch(0.7 0.012 256);
+  --accent: oklch(0.27 0.01 256);
+  --accent-foreground: oklch(0.96 0.004 256);
+  --destructive: oklch(0.62 0.19 25);
+  --destructive-foreground: oklch(0.98 0.004 256);
+  --success: oklch(0.72 0.14 158);
+  --warning: oklch(0.8 0.13 85);
+  --border: oklch(0.27 0.008 256);
+  --input: oklch(0.3 0.008 256);
+  --ring: oklch(0.72 0.13 255);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* iOS Safe-Area Helfer */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* dezenter Scrollbar im Dark Mode */
+.dark ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
 }
